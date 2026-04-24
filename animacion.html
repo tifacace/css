@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Globo Aerostático</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                background-color: lightblue;
+            }
+
+            .padre {
+                width: 100%;
+                height: 100vh;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .nube {
+                position: absolute;
+                background: white;
+                border-radius: 40px;
+            }
+
+            .nube-uno {
+                width: 160px;
+                height: 45px;
+                top: 80px;
+                animation: moverNube 10s linear infinite;
+                animation-delay: 0s;
+            }
+
+            .nube-dos {
+                width: 120px;
+                height: 35px;
+                top: 180px;
+                animation: moverNube 14s linear infinite;
+                animation-delay: -5s;
+            }
+
+            .nube-tres {
+                width: 200px;
+                height: 50px;
+                top: 130px;
+                animation: moverNube 18s linear infinite;
+                animation-delay: -9s;
+            }
+
+            @keyframes moverNube {
+                0% {
+                    left: -220px;
+                }
+                100% {
+                    left: 110%;
+                }
+            }
+
+            .globo {
+                position: absolute;
+                top: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                animation: flotar 3s ease-in-out infinite;
+                cursor: pointer;
+            }
+
+            @keyframes flotar {
+                0% {
+                    top: 80px;
+                }
+                50% {
+                    top: 115px;
+                }
+                100% {
+                    top: 80px;
+                }
+            }
+
+            .esfera {
+                width: 120px;
+                height: 140px;
+                border-radius: 50%;
+                background: radial-gradient(circle, #ff8a65, #e53935);
+                transition: background 0.4s ease;
+            }
+
+            .cuerdas {
+                width: 70px;
+                height: 28px;
+                position: relative;
+            }
+
+            .cuerdas::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 8px;
+                width: 54px;
+                height: 28px;
+                border-left: 2px solid brown;
+                border-right: 2px solid brown;
+                border-bottom: 2px solid brown;
+                border-radius: 0 0 6px 6px;
+            }
+
+            .canasta {
+                width: 50px;
+                height: 30px;
+                background: gray;
+                border-radius: 4px 4px 8px 8px;
+                border: 3px solid brown;
+                transition: background 0.4s ease;
+            }
+
+            .globo:hover {
+                top: 60px;
+            }
+
+            .globo:hover .esfera {
+                background: radial-gradient(circle, yellow, orange);
+            }
+
+            .piso {
+                position: absolute;
+                bottom: 0;
+                width: 100%;
+                height: 120px;
+                background: lightgreen;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="padre">
+            <div class="nube nube-uno"></div>
+            <div class="nube nube-dos"></div>
+            <div class="nube nube-tres"></div>
+            <div class="globo">
+                <div class="esfera"></div>
+                <div class="cuerdas"></div>
+                <div class="canasta"></div>
+            </div>
+            <div class="piso"></div>
+        </div>
+    </body>
+</html>
